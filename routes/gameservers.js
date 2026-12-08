@@ -1,12 +1,11 @@
 const express = require('express');
-router = express.Router();
+const router = express.Router();
 
+const gameServers = require('../configs/gameservers/gameservers.json');
 
-var dummyServer = require('../configs/gameservers/gameservers.json')
-
-// Define the home page route
+// GET /api/gameservers
 router.get('/', function (req, res) {
-    res.send(dummyServer);
+    res.json(gameServers);
 });
 
 module.exports = router;

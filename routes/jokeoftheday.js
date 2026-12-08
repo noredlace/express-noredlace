@@ -1,18 +1,19 @@
 const express = require('express');
-router = express.Router();
-const fetch = require("node-fetch");
+const router = express.Router();
 
-// Define the home page route
+const API_URL = 'https://api.jokes.one/jod';
+
+// GET /api/jokes/jod
 router.get('/', async function (req, res) {
     try {
-        const api_url = 'https://api.jokes.one/jod';
-        const fetch_response = await fetch(api_url);
-        const json = await fetch_response.json();
-        res.json(json);
+        const response = await fetch(API_URL, { signal: AbortSignal.timeout(10000) });
+        if (!response.ok) {
+            return res.status(502).json({ error: `Upstream returned ${response.status}` });
+        }
+        res.json(await response.json());
     } catch (error) {
-        res.json('{"Error": "' + error + '"}');
+        res.status(502).json({ error: 'Failed to fetch joke of the day' });
     }
 });
 
 module.exports = router;
-

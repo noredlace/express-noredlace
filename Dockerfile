@@ -1,10 +1,12 @@
-# Stage 1
-FROM node:latest as node
+FROM node:24-alpine
+
+ENV NODE_ENV=production
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
-COPY . .
+RUN npm ci --omit=dev && npm cache clean --force
+COPY --chown=node:node . .
 
+USER node
 EXPOSE 3000
-CMD ["node","index.js"]
+CMD ["node", "index.js"]
