@@ -1,22 +1,16 @@
 const express = require('express');
-router = express.Router();
+const router = express.Router();
 
-var recipeFilePath = require('../configs/wakfu/recipes.json')
+const recipes = require('../configs/wakfu/recipes.json');
 
-// Define the home page route
+// GET /api/wakfu
 router.get('/', function (req, res) {
     res.send('Add /recipes');
 });
 
-// Define /api/wakfu/recipes
+// GET /api/wakfu/recipes
 router.get('/recipes', function (req, res) {
-    try {
-        res.json(recipeFilePath);
-    } catch (error) {
-        res.json('{"Error": "' + error + '"}');
-    }
-
-})
+    res.json(recipes);
+});
 
 module.exports = router;
-
